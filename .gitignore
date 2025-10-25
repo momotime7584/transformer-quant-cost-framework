@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# TensorRT/ONNX artifacts
+models/**/*.plan
+models/**/*.onnx
+models/**/*.pt
+models/**/calib.cache
+
+# Reports and temp data
+reports/
+*.png
+*.pdf
+*.csv
+*.json
+!data/*.jsonl
+
+# VS Code
+.vscode/

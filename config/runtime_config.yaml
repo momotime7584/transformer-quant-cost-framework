@@ -1,0 +1,15 @@
+device: cuda:0
+batch_size: 1
+seq_len: 128
+warmup_iters: 20
+bench_iters: 100
+num_workers: 0
+random_seed: 42
+precision:
+  fp16_sensitive_layers_to_fp32: true
+int8:
+  use_int8: true
+  calibrator:
+    path: data/calib_samples.jsonl
+    batch_size: 4
+    cache_path: models/trt_engines/calib.cache

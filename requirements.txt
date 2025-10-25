@@ -1,0 +1,15 @@
+torch>=2.1
+transformers>=4.44
+onnx>=1.15
+onnxruntime-gpu>=1.17
+numpy>=1.24
+pyyaml>=6.0
+fastapi>=0.110
+uvicorn[standard]>=0.30
+pynvml>=11.5.0
+pandas>=2.2
+plotly>=5.22
+matplotlib>=3.8
+tenacity>=8.2
+# TensorRT Python package is version/platform-specific; install separately if needed
+# nvidia-tensorrt

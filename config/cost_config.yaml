@@ -1,0 +1,12 @@
+gpu_hourly_usd:
+  # Example rates; replace with your cloud/GPU provider pricing
+  L4: 1.20
+  T4: 0.35
+  A10G: 1.50
+  A100_40GB: 2.80
+  H100_80GB: 4.50
+
+default_gpu: L4
+
+cost_calculation:
+  parallelism: 1  # effective concurrent requests per GPU (batching or multi-stream)

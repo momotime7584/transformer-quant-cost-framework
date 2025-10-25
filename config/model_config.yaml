@@ -1,0 +1,20 @@
+model_name: distilbert-base-uncased
+task: sentiment-classification # or qa
+
+paths:
+  fp16_pt: models/fp16/distilbert_fp16.pt
+  smoothquant_pt: models/smoothquant/distilbert_smoothquant.pt
+  gptq_pt: models/gptq/distilbert_gptq.pt
+
+  onnx_fp16: models/onnx/distilbert_fp16.onnx
+  onnx_sq: models/onnx/distilbert_sq.onnx
+  onnx_gptq: models/onnx/distilbert_gptq.onnx
+
+  trt_fp16: models/trt_engines/distilbert_fp16.plan
+  trt_int8: models/trt_engines/distilbert_int8.plan
+  trt_sq_int8: models/trt_engines/distilbert_smoothquant_int8.plan
+  trt_gptq_int8: models/trt_engines/distilbert_gptq_int8.plan
+
+export:
+  seq_len: 128
+  batch_size: 1

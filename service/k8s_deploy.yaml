@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tqcf-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tqcf-api
+  template:
+    metadata:
+      labels:
+        app: tqcf-api
+    spec:
+      containers:
+        - name: api
+          image: your-registry/tqcf-api:latest
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          env:
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: all
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: compute,utility
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tqcf-api-svc
+spec:
+  selector:
+    app: tqcf-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP
